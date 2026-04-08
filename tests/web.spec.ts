@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://gulfterminal.com/pmo/LandingPage/DemoLogin');
+  await page.getByRole('textbox', { name: 'اسم المستخدم \\ الهوية الوطنية' }).click();
+  await page.getByRole('textbox', { name: 'كلمة المرور' }).click();
+  await page.getByRole('textbox', { name: 'اسم المستخدم \\ الهوية الوطنية' }).click();
+  await page.getByRole('textbox', { name: 'اسم المستخدم \\ الهوية الوطنية' }).fill('123456');
+  await page.getByRole('textbox', { name: 'كلمة المرور' }).click();
+  await page.getByRole('textbox', { name: 'كلمة المرور' }).fill('12345678');
+  await page.getByRole('button', { name: 'submit' }).click();
+  await page.locator('div').filter({ hasText: 'التكلفة الاجمالية للمشاريع 80' }).first().click();
+  await page.locator('#js-SettingNav').click();
+  await page.getByRole('button', { name: 'إضافة تصنيف' }).click();
+  await page.locator('#js-TypeName').click();
+  await page.locator('#js-TypeName').fill('تصنيف11');
+  await page.getByLabel('إضافة تصنيف').getByRole('textbox', { name: 'اختر الجهة' }).click();
+  await page.getByRole('option', { name: 'أمانة منطقة القصيم' }).click();
+  await page.locator('#js-Unit').click();
+  await page.locator('#js-Unit').fill('12');
+  await page.locator('[id="color-container user-select-none"] > div:nth-child(2)').click();
+  await page.getByRole('button', { name: 'حفظ' }).click();
+  await page.locator('div').filter({ hasText: '✓ رسالة تأكيدية' }).nth(3).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: 'إضافة تصنيف' }).click();
+  await page.locator('#js-TypeName').click();
+  await page.locator('#js-TypeName').fill('تصنيف11');
+  await page.getByLabel('إضافة تصنيف').getByRole('textbox', { name: 'اختر الجهة' }).click();
+  await page.getByRole('option', { name: 'أمانة منطقة القصيم' }).click();
+  await page.locator('#js-Unit').click();
+  await page.locator('#js-Unit').fill('11');
+  await page.locator('[id="color-container user-select-none"] > div:nth-child(2)').click();
+  await page.getByRole('button', { name: 'حفظ' }).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+});

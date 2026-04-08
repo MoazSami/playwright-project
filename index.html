@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Login Page</title>
+</head>
+<body>
+  <h1>Login</h1>
+  <input id="username" placeholder="Username" />
+  <input id="password" type="password" placeholder="Password" />
+  <button id="login-btn">Login</button>
+  <p id="error" style="display:none; color:red;">Wrong username or password</p>
+  <p id="success" style="display:none; color:green;">Welcome!</p>
+
+  <script>
+    document.getElementById('login-btn').addEventListener('click', () => {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === 'admin' && pass === '56789') {
+        document.getElementById('success').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('error').style.display = 'block';
+        document.getElementById('success').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
